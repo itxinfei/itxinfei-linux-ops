@@ -15,8 +15,6 @@ print(list2)
 list3 = [i for i in range(10) if i % 2 == 0]
 print(list3)
 
-
-
-
-
-
+print('================')
+for aa in range(20):
+    print(aa)

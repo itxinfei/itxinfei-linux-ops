@@ -7,7 +7,7 @@ dict1 = {'name': 'Python', 'age': 30}
 # 1. 字符a是否存在
 # print('a' in str1)
 # print('a' not in str1)
-
+print('pangzhao' in str1)
 # 2. 数据10是否存在
 # print(10 in list1)
 # print(10 not in list1)

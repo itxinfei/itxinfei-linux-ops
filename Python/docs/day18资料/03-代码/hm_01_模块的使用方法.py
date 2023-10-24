@@ -15,7 +15,7 @@
 
 # 方法三：from 模块名 import *; 功能调用（不需要书写模块名.功能）
 from math import *
-print(sqrt(9))
+print(sqrt(1000000))
 
 
 

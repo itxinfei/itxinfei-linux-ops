@@ -5,5 +5,4 @@ s1 = {10, 20, 30, 40, 50}
 dict1 = {'name': 'TOM', 'age': 18}
 
 
-
-
+print(len(str1))

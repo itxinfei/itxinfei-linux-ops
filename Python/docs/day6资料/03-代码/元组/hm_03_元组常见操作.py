@@ -13,6 +13,7 @@ t1 = ('aa', 'bb', 'cc', 'bb')
 
 # 4. len()
 print(len(t1))
+print(t1[2])
 
 
 

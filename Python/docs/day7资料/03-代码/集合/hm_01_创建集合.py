@@ -15,11 +15,3 @@ print(type(s4))
 
 s5 = {}
 print(type(s5))
-
-
-
-
-
-
-
-

@@ -11,6 +11,7 @@ dict2 = {}
 
 dict3 = dict()
 print(type(dict3))
+print(dict3)
 
 
 
