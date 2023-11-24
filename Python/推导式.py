@@ -10,4 +10,4 @@ print('===================')
 
 iterator = iter(list)
 for i in iterator:
-    print(i,end='')
+    print(i, end='')
