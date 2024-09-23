@@ -1,0 +1,513 @@
+上周:
+	1.基础命令 ls cd pwd mkdir touch cp rm mv tree sort uniq wc awk sed grep rz sz wget curl;
+	2.文件类型, file;
+	3.软链接; ln;
+	4.编辑工具 vim;
+	grep,sed,awk;
+
+本周:
+	1.用户管理-用户				useradd userdel usermod passwd groupadd groupdel su sudo 
+	2.用户管理-组-su-sudo
+	3.权限管理-基础权限;
+	4.权限管理-特殊权限; 
+	5.文件查找find, 文件打包; tar,zip,unzip, gzip,zcat;   重定向与管道技术  > >> |
+	7.软件包管理 rpm yum 源码包管理; 
+	
+-----------------------------------------------------------------------------------------------
+	8.进程管理 ps top kill pkill nice renice pstree ;
+	9.磁盘管理; fdisk; gdisk; mkfs; mount; umount; dd; 
+	10.开机启动流程; 救援模式如何使用;
+	
+	
+
+
+1.什么是用户?
+	能登录系统的一个账户而已;    ( 荣耀; qq; 爱艺奇; .....)
+	
+2.为什么要创建用户?
+	1.公司不是一个运维;  多个运维; 每个人都需要一个用户;   不可能共享ROOT;
+	2.系统中每个进程都需要一个特定的用户身份来运行;    ps -ef | less 
+
+3.如何查看当前用户的详请?
+	1.希望统计一下当前有多少用户;   cat /etc/passwd
+		用户是存在分类的?
+			UID = 0   			超级管理员;
+			UID = 201-999		系统用户 ( 傀儡用户 )    给进程使用 ( 不需要登录操作系统 );
+			UID = 1000+			普通用户; 登录系统的;
+	
+		如何查询当前有多少可用的普通用户? 系统用户??   grep awk sed  wc
+			普通是:  UID>=1000	
+									[root@oldboyedu ~]# awk -F ':' '$3>=1000' /etc/passwd | wc -l
+									4
+			
+			系统是:  UID>200 <999
+
+									[root@oldboyedu ~]# awk -F ':' '$3>200 && $3<1000' /etc/passwd | wc -l
+									3	
+	
+	2.查询某个特定的用户是否存在;
+		1.使用grep
+			[root@oldboyedu ~]# grep "test" /etc/passwd | wc -l
+			1		--> 说明用户存在;则跳过判断;
+			0		--> 说明用户不存在, 则进行创建操作;
+			
+			
+		2.使用id
+				id username;
+				[root@oldboyedu ~]# id root
+				uid=0(root) gid=0(root) groups=0(root)
+			
+			
+			$?  # 判断上一次的命令是否执行成功;  0 成功;  其他任何数字都失败;
+		
+4.创建用户会在系统的哪个配置中保存信息
+
+	/etc/passwd;  用户信息;
+	
+		root:x:0:0:root:/root:/bin/bash		# 以冒号为分隔符;
+		
+			第一列: 用户名称;
+			第二列: 用户的密码; x --> 不可见--> /etc/shadow;
+			第三列: 用户的UID
+			第四列: 用户组的GID
+			第五列: 用户的描述信息; ( 手机号; 等等 )
+			第六列: 用户的家目录; 
+			第七列: 用户的登录Shell;   /bin/bash -->正常登录   /sbin/nologin  禁止登录;
+	
+	
+	/etc/shadow;  密码信息;
+		bin:*:18353:0:99999:7:::
+			第一列:  用户名称;
+			第二列:  用户的密码;(一串不可读的字符串;  ( * !!  没有密码; )  )
+			第三列:  用户从1970-18701 过了多少天; 年; 
+			第四列:  密码最少使用的天数;  0     不限制;
+			第五列:  密码最长使用的天数;  99999 不限制;
+			第六列:  密码到期前7天警告;
+			第七列:  密码到期后两天,强制让你更新密码;  ( 登录系统就修改密码;无法取消; )
+			
+
+			
+	管理用户和密码的方式.不仅仅只有用户+密码这一种;
+		密钥;
+		堡垒机;
+		ldap;
+
+5.如何创建用户、删除用户、修改用户?
+[root@oldboyedu ~]# which useradd
+/usr/sbin/useradd
+[root@oldboyedu ~]# which adduser
+/usr/sbin/adduser
+[root@oldboyedu ~]# ll /usr/sbin/adduser
+lrwxrwxrwx. 1 root root 7 Mar  5 09:47 /usr/sbin/adduser -> useradd
+
+
+
+	useradd  创建 qq 用户: UID5001,  基本组students，附加组sa 注释信息:2019 new student,登陆shell:/bin/bash
+	
+			基本组:  原生家庭;
+			附加组:  认来的 ;
+			------------> 有一些操作无法执行; 但是附加组是有权限; 加入附加组;我就具备操作这类资源的权限;
+			
+			
+		1.先创建组;
+		[root@oldboyedu ~]# groupadd students
+		[root@oldboyedu ~]# groupadd sa
+		
+		2.创建用户 useradd
+		选项:
+			-u: 指定UID
+			-g: 指定组名称
+			-G: 指定附加组名称
+			-c: 附加描述信息 (忽略)
+			-s: 指定登录Shell窗口的类型
+			-M: 不创建用户家目录
+			-r: 创建系统用户(UID可以为201-999)
+		
+		
+			[root@oldboyedu ~]# useradd qq -u 5001 -g students -G sa -c "2021 new students" -s /bin/bash
+			[root@oldboyedu ~]# id qq
+			uid=5001(qq) gid=1005(students) groups=1005(students),1006(sa)
+	
+	
+			[root@oldboyedu ~]# tail -1 /etc/passwd
+			qq:x:5001:1005:2021 new students:/home/qq:/bin/bash
+
+	
+		3.创建mysql系统用户
+			[root@oldboyedu ~]# useradd mysql -r -M -s /sbin/nologin 
+			[root@oldboyedu ~]# id mysql
+			uid=996(mysql) gid=994(mysql) groups=994(mysql)
+
+			[root@oldboyedu ~]# tail -1 /etc/passwd
+			mysql:x:996:994::/home/mysql:/sbin/nologin
+	
+	
+	usermod  修改用户:  ( 了解即可 )
+	选项
+		# -u 指定要修改用户的UID
+		# -g 指定要修改用户基本组
+		# -G 指定要修改用户附加组，使用逗号隔开多个附加组, 覆盖原有的附加组
+		# -d 指定要修改用户家目录
+		# -s 指定要修改用户的bash shell
+		# -c 指定要修改用户注释信息
+		# -l 指定要修改用户的登陆名 (了解)
+		
+		
+		1.修改 qq的注释信息, 用户家目录, 登录shell, 登录名
+		
+			注释: 1998 new students
+			登录: /sbin/nologin
+			家: /tmp/qq
+			登录名: tt
+		
+		[root@oldboyedu ~]# usermod qq -c "1998 new students" -s /sbin/nologin -d "/tmp/qq" -l tt
+	
+	
+	userdel  删除用户:
+	
+	#选项 
+		-r 删除用户同时删除它的家目录;
+		
+
+	# 有进程正在使用该用户,所以无法删除; 只有进程退出后;用户没有被占用,才可以处理;
+	[root@oldboyedu ~]# userdel www
+	userdel: user www is currently used by process 2559
+
+	
+	# 删除用户,并不删除家目录; 无提示;
+	[root@oldboyedu ~]# userdel www
+
+
+	# 删除用户, 同时删除家目录;
+	[root@oldboyedu ~]# userdel -r httpd
+	[root@oldboyedu ~]# ll /home/
+	total 0
+	drwx------. 3 oldboy oldboy    95 Mar 13 15:22 oldboy
+	drwx------. 2 oldxu  oldxu    111 Mar 12 11:06 oldxu
+	drwx------  2   5001 students  62 Mar 15 10:30 qq
+
+
+6.如何为用户设定密码，又如何修改密码?
+
+	1.太简单; 容易暴力破解;
+	2.太复杂; 记不住;
+	
+	不用记住密码; 就要复杂;		--> 专门存储密码软件; lastpass 1password;  
+	
+
+	使用passwd命名来实现:
+		1.超级管理员:
+			1.1) 随意修改任何人的密码;
+			1.2) 密码强度可以随意;
+			
+		2.普通用户执行:
+			2.1) 仅修改自己的密码,不可以修改其他人;
+			2.2) 密码强度必须满足8个字符及以上;
+		
+		
+		3.passwd使用方法:
+			
+			交互式修改密码:
+				passwd username;
+			
+			非交互式修改密码:
+		
+			[root@oldboyedu ~]# echo "123" | passwd --stdin jack
+			Changing password for user jack.
+			passwd: all authentication tokens updated successfully.	
+		
+			强度较高的密码:
+			[root@oldboyedu ~]# yum install -y expect
+	
+			# -l 长度
+			# -d 数字
+			# -c 小写
+			# -C 大写
+			# -s 特殊字符
+			[root@oldboyedu ~]# mkpasswd -l 10 -d 3 -c 3 -C 3 -s 1
+			Y44ssjSG0,
+
+			设定一个随机密码 ( 看看就行);
+			[root@oldboyedu ~]# echo "$(mkpasswd -l 10 -d 3 -c 3 -C 3 -s 1)" | tee ok.txt | passwd --stdin jack
+			Changing password for user jack.
+			passwd: all authentication tokens updated successfully.
+
+			[root@oldboyedu ~]# cat ok.txt 
+			jT3(Na6hE0
+
+
+7.用户的创建流程? [扩展了解]
+
+	为什么创建用户->
+		家目录?
+		普通UID为什么是1000开始?
+		系统用户UID为什么是从201-999?
+		
+
+	系统创建用户参考的两个配置文件
+		/etc/login.defs
+		/etc/default/useradd
+	
+	如果在创建时;我们自行指定了参数,那么优先使用定义的; 
+	如果没有定义则使用默认配置 (/etc/login.defs | /etc/default/useradd );
+		
+
+[root@oldboyedu ~]# grep -vE  "^#|^$" /etc/login.defs 
+	MAIL_DIR	/var/spool/mail
+	PASS_MAX_DAYS	99999			密码最常使用的天数;
+	PASS_MIN_DAYS	0				密码最小使用的天数;
+	PASS_MIN_LEN	5				密码默认的长度;
+	PASS_WARN_AGE	7				密码过期前7天警告;
+
+	# 定义的普通用户的UID范围
+	UID_MIN                  1000
+	UID_MAX                 60000
+
+	# 定义系统用户的UID范围
+	SYS_UID_MIN               201
+	SYS_UID_MAX               999
+
+	#  定义组的GID范围
+	GID_MIN                  1000
+	GID_MAX                 60000
+
+	# 定义系统组GID范围
+	SYS_GID_MIN               201
+	SYS_GID_MAX               999
+
+	
+	# 创建家目录
+	CREATE_HOME					yes
+	UMASK           			077
+	
+	创建用户并且创建同名的组
+	USERGROUPS_ENAB 			yes
+	
+	加密的算法
+	ENCRYPT_METHOD 				SHA512		
+	
+[root@oldboyedu ~]# cat /etc/default/useradd	
+	# useradd defaults file
+	GROUP=100
+	HOME=/home					# 家目录创建在/home
+	INACTIVE=-1
+	EXPIRE=
+	SHELL=/bin/bash				# 默认给一个登录bash 为  /bin/bash
+	SKEL=/etc/skel				# 默认拷贝一个环境变量; ( 别名; 登录提示符; 历史记录; )
+	CREATE_MAIL_SPOOL=yes
+
+
+
+8.用户组如何管理？
+
+	8.1 什么是组?
+	
+	8.2 组的分类?
+		默认组:  创建与用户同名的组; 
+		基本组:  主要的组;			-g 指定:
+		附加组:  额外指定的组;		-G 指定:
+
+		useradd kk -G video,book,root
+
+			1.创建kk用户; 创建一个默认组; kk;
+			2.将kk用户添加到 video组 和 book组;
+			
+		[root@oldboyedu ~]# useradd kk1 -G video,book
+		[root@oldboyedu ~]# id kk1
+		uid=1006(kk1) gid=1009(kk1) groups=1009(kk1),39(video),1008(book)
+
+		
+		创建组:
+			groupadd:
+				-g: 指定gid
+				
+				[root@oldboyedu ~]# groupadd g1 -g 1456
+		
+				[root@oldboyedu ~]# tail -1 /etc/group
+				g1:x:1456:
+				
+					四列:
+						1.组名称;
+						2.组密码;
+						3.组GID;
+						4.附加组成员;
+		
+		
+		修改组:
+			groupmod:
+			[root@oldboyedu ~]# tail -1 /etc/group	
+			g1:x:1456:
+			
+			[root@oldboyedu ~]# groupmod g1 -g 5656
+			
+			[root@oldboyedu ~]# tail -1 /etc/group
+			g1:x:5656:
+		
+		删除组:
+			groupdel:
+				[root@oldboyedu ~]# groupdel g1
+				
+			组中存在成员怎么办?
+			
+				附加组还是基本组?
+			
+					附加组:
+						如果组中只有附加组成员,直接删除; 用户附加组信息会自动被移除;
+					基本组:
+						1.直接创建用户,会创建一个同名的组:
+							[root@oldboyedu ~]# useradd nice
+							[root@oldboyedu ~]# id nice
+							uid=1007(nice) gid=1010(nice) groups=1010(nice)
+
+							# 用户存在,不可以直接删除组;
+							[root@oldboyedu ~]# groupdel nice
+							groupdel: cannot remove the primary group of user 'nice'
+				
+						2.创建一个组;有一些成员加入;如何删除该组;
+							[root@oldboyedu ~]# groupadd dev
+							[root@oldboyedu ~]# useradd zhangsan -g dev
+							[root@oldboyedu ~]# useradd lisi -g dev
+
+							[root@oldboyedu ~]# id zhangsan
+							uid=1007(zhangsan) gid=1010(dev) groups=1010(dev)
+							[root@oldboyedu ~]# id lisi
+							uid=1008(lisi) gid=1010(dev) groups=1010(dev)
+
+							
+							[root@oldboyedu ~]# groupdel dev
+							groupdel: cannot remove the primary group of user 'zhangsan'
+		
+							# 移除张三;然后尝试删除组;
+							[root@oldboyedu ~]# userdel zhangsan
+							[root@oldboyedu ~]# groupdel dev
+							groupdel: cannot remove the primary group of user 'lisi'
+		
+							# 移除最后一个用户; 即可删除该组;
+							[root@oldboyedu ~]# userdel lisi
+							[root@oldboyedu ~]# tail -1 /etc/group
+							dev:x:1010:
+							[root@oldboyedu ~]# groupdel dev
+		
+		
+		
+		
+		
+				了解一下附加组的作用:
+				
+		1.创建两个组;	
+			groupadd dev
+			groupadd sa
+			
+		2.vim 编辑了一个新文件
+			vim /opt/resource.txt 
+
+		3.修订权限: 这个文件的拥有的组织修订为dev;
+			chown .dev /opt/resource.txt 
+			
+		4.修订权限: 将该文件的数组修订为读写, 而其他人修订为只读; 
+			chmod 664 /opt/resource.txt 
+			
+		5.创建用户,加入对应的组;
+			useradd zs -g dev
+			useradd lw -g sa
+			
+			echo "123" | passwd --stdin zs
+			echo "123" | passwd --stdin lw
+			
+		6.分别登录测试两个用户对该文件的权限;
+			zs: 可以读写; zs属于dev组;
+			lw: 可以读;不可以写;因为属于sa组; 而sa组对resources.txt文件没有写权限;
+			
+		7.将lw加入dev附加组中,然后测试;
+			usermod lw -G dev
+
+		8.取消附加组: 设定lw的基本组为附加组;
+			usermod lw -G sa
+			
+
+
+9.普通用户无权限怎么办? 切换身份 or 提权?
+	
+		su
+		sudo
+	
+	
+	
+	回顾:
+		1.用户的作用?
+		2.如何查找用户?
+			2.1) 查询当前可登录的用户列表?				/bin/bash		/etc/passwd
+			
+			[root@oldboyedu ~]# grep "/bin/bash$" /etc/passwd | awk -F ':' '{print "可登录的用户名:",$1}'
+			可登录的用户名: root
+			可登录的用户名: oldxu
+			可登录的用户名: test
+			可登录的用户名: oldboy
+			可登录的用户名: jack
+			可登录的用户名: kk
+			可登录的用户名: qq123
+			可登录的用户名: fffddd
+			可登录的用户名: kk1
+			可登录的用户名: zhangsan
+			可登录的用户名: zs
+			可登录的用户名: laowu
+			
+			[root@oldboyedu ~]# grep "/bin/bash$" /etc/passwd |sed -r 's#(^.*)(:x.*$)#可登录的用户名称: \1#g'
+			可登录的用户名称: root
+			可登录的用户名称: oldxu
+			可登录的用户名称: test
+			可登录的用户名称: oldboy
+			可登录的用户名称: jack
+			可登录的用户名称: kk
+			可登录的用户名称: qq123
+			可登录的用户名称: fffddd
+			可登录的用户名称: kk1
+			可登录的用户名称: zhangsan
+			可登录的用户名称: zs
+			可登录的用户名称: laowu
+			
+			2.2) 查询当前普通用户有哪些?				UID >=1000		/etc/passwd
+			[root@oldboyedu ~]# awk -F ':' '$3>=1000 {print "普通用户名称为:",$1}' /etc/passwd
+			普通用户名称为: oldxu
+			普通用户名称为: oldboy
+			普通用户名称为: jack
+			普通用户名称为: kk
+			普通用户名称为: qq123
+			普通用户名称为: fffddd
+			普通用户名称为: kk1
+			普通用户名称为: zhangsan
+			普通用户名称为: zs
+			普通用户名称为: laowu
+			
+			2.3) 查询用户是否存在?						
+				id username
+		
+		3.用户的分类:
+			超管;
+			普通;
+			系统;
+		
+		4.用户配置文件:
+			/etc/passwd:  用户信息, 七列;
+			/etc/shadow:  用户密码信息, 九列;
+		
+		5.如何创建用户,修改用户,删除用户;
+			
+			
+		6.创建流程:
+			系统在创建用户时会参考 /etc/default/useradd, /etc/login.defs  
+			如果自行指定参数, 则会覆盖默认的配置;
+		
+		7.密码设定: passwd
+			
+		
+		8.用户组:
+			组的基本概念:
+			组的分类:
+			组的命令:
+			用户-组-权限 ( 了解 ):
+			
+
+		9.用户身份切换  su sudo;
+		10.基本权限: 	chmod chown;
+

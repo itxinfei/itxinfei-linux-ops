@@ -1,0 +1,215 @@
+今日内容:
+	1.文件查找  find
+		1.忘记文件的路径;
+		2.记得文件内容,但不知道是哪个文件;
+		
+		
+		find 路径 类型 条件 动作
+		
+		
+		基于类型;f d s c b l
+
+			[root@oldboyedu ~]# find /path  -type  f
+			
+		
+		基于名称;  -name   -iname 
+			[root@oldboyedu ~]# find /etc -type f  -name "ifc*"
+			[root@oldboyedu ~]# find /etc -type f  -iname "ifc*"
+		  
+		基于大小;
+			+100k  大于100k
+			-100k  小于100k
+			100k   等于100k
+			[root@oldboyedu ~]# find /etc -type f -size +100k
+		
+		
+		基于时间;  mtime
+		
+			+7: 7天以前
+			-7: 最近7天
+			 7: 第7天
+		
+		
+		+7: 7天以前 ( 保留最近7天的数据 )
+		场景:
+			1.备份xx文件到/backup目录,每天定时备份;
+			2.备份文件仅保留最近7天的;
+		[root@oldboyedu ~]# find ./ -type f -name "file-*" -mtime +7 | xargs rm -f
+		[root@oldboyedu ~]# find ./ -type f -name "file-*" -mtime "+7"
+		./file-10
+		./file-11
+		
+
+		-1 查找最近1天变化的文件或目录
+		-7 查询最近7天 ( 查询最近7天变化的文件; )
+		[root@oldboyedu ~]# find ./ -type f -name "file-*" -mtime "-7"
+		./file-13
+		./file-14
+		./file-15
+		./file-16
+		./file-17
+		./file-18
+		./file-19
+
+		
+		7: 第7天 (比较的少);
+		[root@oldboyedu ~]# find ./ -type f  -mtime "7"
+		./file-12
+		
+		######################################## 6个月数据的脚本
+		[root@oldboyedu ~]#  cat for_date.sh 
+		for i in {1..6}
+		do
+			for j in {1..31}
+			do
+				date -s "2021/$i/$j"
+				touch file-$i-$j
+			done
+		done
+		########################################
+		
+		
+		基于用户;
+		......
+		
+
+		动作:
+			-ok: 提示
+			-exec: 逐个执行;   使用xargs 替代; 将所有的结果打包一起直接作为参数传递;
+			-print: 默认;
+			-ls:   可以使用xargs ls -l 替代
+			展示;
+			执行命令;  rm
+				
+				find . -type f -a -user root -o -name '*.xml' 
+					主要的条件必须是文件;
+						属主为root:
+						名称:xx.xml
+
+				复制;
+				[root@oldboyedu ~]# find -type f -name "file*" -mtime +20 -exec cp -rv {} /tmp \;
+				[root@oldboyedu ~]# find -type f -name "file*" -mtime +15 | xargs cp -rvt /tmp/
+				
+				移动;
+				
+				删除;
+				[root@oldboyedu ~]# touch {1..10000}	
+				[root@oldboyedu ~]# time find ./ -type f ! -name ".bash*" -exec rm -f {} \;
+				real	0m10.057s
+				user	0m3.972s
+				sys		0m6.930s
+				
+				[root@oldboyedu ~]# time find ./ -type f ! -name ".bash*" | xargs rm -f 
+				real	0m0.199s
+				user	0m0.023s
+				sys		0m0.182s
+				
+			过滤;   
+				[root@oldboyedu ~]# find ./ -type f | xargs grep "oldboyedu" --color
+				./6:	oldboyedu
+	
+	
+			find结合sed实现批量修改文件名称:
+			touch file-{1..10}
+			find ./ -type f -name "file*" | sed -r 's#(.*)-(.*)# mv \1-\2 test-\2#g' |bash
+	
+	1.查找/tmp目录下，属主不是root，且文件名不以f开头的文件
+	2.查找/var目录下属主为root，且属组为mail的所有文件
+	3.查找/var目录下不属于root、lp、gdm的所有文件
+	4.查找/var目录下最近一周内产生的文件，同时属主不为root，也不是postfix的文件
+	5.查找/etc目录下大于1M且类型为普通文件的所有文件
+	6.将/etc/中的所有目录(仅目录)复制到/tmp下，目录结构不变
+	7.将/etc目录复制到/var/tmp/,/var/tmp/etc的所有目录权限777/var/tmp/etc目录中所有文件权限666
+	8.保留/var/log/下最近7天的日志文件,其他全部删除
+	9.创建touch file{1..10}10个文件, 保留file9,其他一次全部删除
+	10.解释如下每条命令含义
+	mkdir /root/dir1
+	touch /root/dir1/file{1..10}
+	find /root/dir1 -type f -name "file5"
+	find /root/dir1 ! -name "file5"
+	find /root/dir1 -name "file5" -o -name "file9"
+	find /root/dir1 -name "file5" -o -name "file9" -ls
+	find /root/dir1 \( -name "file5" -o -name "file9" \) -ls
+	find /root/dir1 \( -name "file5" -o -name "file9" \) -exec rm -vf {} \;
+	find /root/dir1  ! \( -name "file4" -o -name "file8" \) -exec rm -vf {}  \;
+	
+
+	
+	2.文件压缩与打包;
+		gzip  		-->文件--> 使用场景
+			打包:
+			[root@oldboyedu ~]# gzip /etc/yum.repos.d/*
+			
+			查看: 
+			[root@oldboyedu ~]# zcat /etc/yum.repos.d/CentOS-Base.repo.gz
+		
+			解压:
+			[root@oldboyedu ~]# gzip -d /etc/yum.repos.d/*
+
+		bzip2
+		[root@oldboyedu ~]# yum install bzip2 -y
+		[root@oldboyedu ~]# bzip2  /etc/yum.repos.d/*
+		[root@oldboyedu ~]# bzcat /etc/yum.repos.d/CentOS-Base.repo.bz2
+		[root@oldboyedu ~]# bzip2 -d /etc/yum.repos.d/*
+		
+		
+
+		zip/unzip   -->打包与解包
+		
+			zip 格式:
+				选项:
+					-r: 递归打包;
+					-T: 测试压缩包是否正常;
+					-sf: 查看包内容
+				[root@oldboyedu ~]# zip -r /opt/test.zip /etc /root /tmp /etc/hostname
+		
+			unzip:
+				-d: 解压到指定的目录下;
+				-l: 查看压缩包内容;
+				-t: 测试文件的内容;
+				[root@oldboyedu ~]# unzip /opt/root.zip -d /tmp/
+		
+		
+		
+		tar			--> 
+		
+			打包:
+				czf: 打一个tar.gz格式的压缩包;
+				cjf: 打一个tar.bz2格式的压缩包;
+				cJf: 打一个tar.xz格式的压缩包;
+				
+				
+				[root@oldboyedu ~]# tar czf /opt/qq.tar.gz /root/ /tmp/
+				[root@oldboyedu ~]# tar cjf /opt/qq.tar.bz2 /root/ /tmp/
+				[root@oldboyedu ~]# tar cJf /opt/qq.tar.xz /root/ /tmp/
+				
+
+			解压:
+				xf: 所有的tar格式的统统可以解压;
+				-C: 指定解压到某个目录下;
+				
+				[root@oldboyedu ~]# tar xf /opt/qq.tar.gz -C /mnt/
+				[root@oldboyedu ~]# tar tf /opt/qq.tar.gz
+				
+		
+				[root@oldboyedu ~]# find / -type f  -mtime -1 | grep -Ev "/proc|/sys|/var"|xargs tar czf ~/sys.tar.gz
+
+		
+			排除文件: --exclude=
+				/etc     
+					排除: /etc/passwd
+						  /etc/shadow
+				[root@oldboyedu ~]# tar czf etc.tar.gz /etc/ --exclude=etc/passwd --exclude=etc/shadow
+				[root@oldboyedu ~]# tar tf etc.tar.gz |grep "passwd"
+				[root@oldboyedu ~]# tar tf etc.tar.gz |grep "shadow
+
+			
+			排除多个文件:
+				X: 指定从哪个文件中读取要排除的文件名称;
+				
+				打包/etc目录为etc.tar.gz 但是在打包之前:
+					1.读取pc.list文件;
+					2.获取排除的文件名称;
+					3.筛选掉需要排除的文件;
+					4.执行打包操作;
+				[root@oldboyedu ~]# tar czfX  etc_new.tar.gz  pc.list /etc/
