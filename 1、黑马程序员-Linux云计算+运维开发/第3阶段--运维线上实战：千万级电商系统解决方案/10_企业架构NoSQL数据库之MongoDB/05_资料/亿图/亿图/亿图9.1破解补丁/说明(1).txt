@@ -1,0 +1,14 @@
+1、安装 EdrawMax，安装完成后不要运行。
+
+2、把 EdrawMax 和谐补丁.exe 复制到安装目录下运行，进行补丁。
+
+3、运行注册机 EdrawMax 9.0_Keygen[Shadow Mask].exe，生成你自己的注册码。
+
+4、断开网络，运行 EdrawMax，点击菜单“帮助->激活”，输入许可码后点击激活，因为禁止了软件联网，会出现一个错误对话框，关掉这个对话框，用注册机生成的激活码手动激活。
+
+
+注意：
+
+1、和谐补丁是用 Baymax Patch Tools 生成的 DLL 劫持补丁，生成的劫持 DLL 加了 VMProtect 壳，若有杀毒软件报警可以选择忽略
+
+2、如注册后启动还是试用版，可能是未能正常劫持，请把安装目录下的 msimg32.dll，version.dll，winmm.dll，uxtheme.dll，PYG.dll 这样名字的文件删除，重新运行 EdrawMax 和谐补丁.exe，勾选“选择释放”，一般 win7 X64 选中 msimg32.dll 和 PYG.dll 释放即可（msimg32.dll，version.dll，winmm.dll，uxtheme.dll 可任选一个，PYG.dll 必选）。
