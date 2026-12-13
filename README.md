@@ -34,3 +34,14 @@
 - 云原生应用开发与部署
 - DevOps文化与最佳实践
 
+
+## License
+
+本项目基于 [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0) 开源，详见根目录 [LICENSE](LICENSE)。
+
+## 联系
+
+- 邮箱：[itxinfei@gmail.com](mailto:itxinfei@gmail.com)
+- QQ：747011882 · QQ 群：[661543188](https://qm.qq.com/cgi-bin/qm/qr?k=gNgch-wCkfUu-QbI7DZSudrax2BN7vY0)
+- 微信公众号：心飞为你飞
+- Gitee：[gitee.com/itxinfei/itxinfei-linux-ops](https://gitee.com/itxinfei/itxinfei-linux-ops)
