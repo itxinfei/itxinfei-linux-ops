@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+
+jobs:
+  docs-check:
+    name: 资料目录检查
+    runs-on: ubuntu-latest
+    # 该仓是 Linux 运维课程资料归档，没有可编译代码；CI 只保证 README 与资料目录不缺失，
+    # 防止误提交把目录清空或把大文件塞进来。
+    steps:
+      - uses: actions/checkout@v4
+      - name: README 与资料目录存在
+        run: |
+          set -e
+          test -f README.md || { echo "缺少 README.md"; exit 1; }
+          count=$(find . -maxdepth 1 -mindepth 1 -type d | wc -l)
+          echo "一级资料目录数: $count"
+          test "$count" -ge 1 || { echo "资料目录为空"; exit 1; }
+      - name: 单文件不超过 100MB
+        run: |
+          set -e
+          big=$(find . -type f -size +100M -not -path './.git/*' | head -5)
+          if [ -n "$big" ]; then echo "存在超过 100MB 的文件:"; echo "$big"; exit 1; fi
+          echo "体积检查通过"
