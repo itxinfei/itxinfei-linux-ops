@@ -1,0 +1,4 @@
+# 站点路径规则（Cloudflare Pages）
+/itxinfei-linux-ops/       /            200
+/itxinfei-linux-ops        /itxinfei-linux-ops/      301
+/itxinfei-linux-ops/*      /:splat       200
