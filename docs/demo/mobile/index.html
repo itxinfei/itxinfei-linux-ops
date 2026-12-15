@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>心飞运维 · 命令速查 演示</title>
+<meta name="description" content="心飞运维 命令速查 演示环境，数据为本地虚构。">
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="../assets/demo.css">
+<script src="../assets/gate/demo-gate.js" data-demo-project="itxinfei-linux-ops" data-demo-title="心飞运维 · 命令速查" data-demo-code="itxinfei" data-demo-qrcode="../assets/gate/qrcode.jpg" data-demo-mp-name="心飞为你飞" data-demo-login="login.html"></script>
+</head>
+<body>
+<div id="app"></div>
+<script id="demo-data" type="application/json">{"page":"命令速查","tabbar":["速查","路线","我的"],"brand":"#57534E","glyph":"CMD","project":"itxinfei-linux-ops","clock":"11:50","cards":[{"title":"磁盘与 inode","rows":[["看占用","du -sh * | sort -h"],["找大文件","find / -size +1G"],["已删未释放","lsof | grep deleted"]],"meta":"df -h / df -i","actions":["复制命令"],"tone":"warn","status":"高频"},{"title":"进程与端口","rows":[["看端口","ss -lntp"],["按进程查","ps -ef | grep java"],["杀进程","kill -9 <pid>"]],"meta":"ps / ss / lsof","actions":["复制命令"],"tone":"warn","status":"高频"},{"title":"日志排查","rows":[["实时","tail -f app.log"],["找异常","grep -n ERROR app.log"],["系统日志","journalctl -u nginx"]],"meta":"tail / grep / journalctl","actions":["复制命令"],"tone":"warn","status":"高频"},{"title":"容器速查","rows":[["进容器","docker exec -it x sh"],["看日志","kubectl logs -f pod"],["重启","kubectl rollout restart deploy/x"]],"meta":"docker / kubectl","actions":["复制命令"],"tone":"mute","status":"常用"}],"mode":"mobile","tabs":["排查","日常"],"name":"心飞运维"}</script>
+<script>(function(){if(document.getElementById('demo-data')&&!document.getElementById('demo-app-js')){var s=document.createElement('script');s.id='demo-app-js';s.src="../assets/demo.js";document.body.appendChild(s);}})();</script>
+</body></html>
