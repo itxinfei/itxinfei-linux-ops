@@ -10,6 +10,8 @@
 
 仓库：<https://gitee.com/itxinfei/itxinfei-linux-ops>
 
+> **克隆提示**：本仓含两套教学视频与配套图文资料（黑马 Linux 云计算+运维开发 368 MB、尚硅谷 Linux 云计算 88 MB），完整克隆约 450 MB、历史提交打包后 453 MB。只需要文档和笔记时用浅克隆：`git clone --depth=1 https://gitee.com/itxinfei/itxinfei-linux-ops.git`。
+
 ## 60 秒看懂：这是什么、给谁用
 
 | 你关心的 | 这个资料库怎么帮 |
