@@ -46,9 +46,9 @@ my $key = shift;
 my $ssh_stop_vip = "sudo /sbin/ifconfig $interface:$key down";
 my $ssh_user = "admin";
 #my $orig_master_user='mha_user';
-#my $orig_master_password='UKIw57RnC76m';
+#my $orig_master_password='<YOUR_PASSWORD>';
 #my $new_master_user='mha_user';
-#my $new_master_password='UKIw57RnC76m';
+#my $new_master_password='<YOUR_PASSWORD>';
 
 GetOptions(
   'command=s'              => \$command,
