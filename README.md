@@ -1,47 +1,77 @@
-### 初级阶段 - Linux基础
-- Linux操作系统简介
-- 常用命令行工具
-- 文件系统与权限管理
-- Shell脚本编程
-- 用户和组管理
-- 软件包管理
-- 系统启动过程与服务管理
+# 心飞运维 · Linux 云计算与运维资料库
 
-### 中级阶段 - 网络与安全
-- TCP/IP协议栈
-- 网络配置与故障排除
-- 防火墙与iptables
-- SELinux安全策略
-- SSH远程登录与安全设置
-- 网络监控与流量分析
-- 系统安全加固与审计
+<a href="https://gitee.com/itxinfei/itxinfei-linux-ops/stargazers"><img src="https://gitee.com/itxinfei/itxinfei-linux-ops/badge/star.svg?theme=gvp" alt="star"></a>
+<a href="https://gitee.com/itxinfei/itxinfei-linux-ops/members"><img src="https://gitee.com/itxinfei/itxinfei-linux-ops/badge/fork.svg?theme=gvp" alt="fork"></a>
+![License](https://img.shields.io/badge/License-Apache--2.0-2563eb?style=flat-square)
 
-### 高级阶段 - 服务器与云服务
-- Web服务器（如Apache/Nginx）配置与优化
-- 数据库服务器（如MySQL/PostgreSQL）管理
-- DNS服务器配置与管理
-- 邮件服务器配置与管理
-- 云计算平台（如阿里云/AWS）使用
-- 虚拟化技术（如KVM/Xen）
-- 容器技术（如Docker/Kubernetes）
+> **一句话定位**：心飞运维是按「初级 → 中级 → 高级 → 专家」四阶段整理的 Linux 云计算与运维学习资料库，覆盖 Linux 基础、网络与安全、服务器与云服务、自动化运维与 DevOps 四大体系，供运维入门与进阶查阅。
 
-### 专家阶段 - 自动化运维与DevOps
-- 自动化运维工具（如Ansible/Puppet/Chef）
-- 持续集成/持续部署(CI/CD)流程
-- 监控与报警系统（如Zabbix/Prometheus）
-- 日志管理系统（如ELK Stack）
-- 微服务架构与设计
-- 云原生应用开发与部署
-- DevOps文化与最佳实践
+仓库：<https://gitee.com/itxinfei/itxinfei-linux-ops>
 
+## 60 秒看懂：这是什么、给谁用
 
-## License
+| 你关心的 | 这个资料库怎么帮 |
+| --- | --- |
+| 想系统学 Linux 运维，但资料散落各处 | 按四个阶段组织，从命令行基础一路排到 DevOps，路径清晰 |
+| 不知道某个主题该看哪套教程 | 五大主流课程体系分类归档（黑马、尚硅谷、兄弟连、老男孩、马哥） |
+| 想查某个知识点（iptables / Docker / K8s / ELK） | 主题目录化，配套大量图文笔记，定位快 |
+| 想按阶段循序渐进 | 初级阶段打基础、中级补网络与安全、高级上服务器与云、专家阶段走自动化运维 |
 
-本项目基于 [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0) 开源，详见根目录 [LICENSE](LICENSE)。
+## 内容体系
+
+**初级阶段 · Linux 基础**：操作系统简介、常用命令行工具、文件系统与权限、Shell 脚本、用户与组管理、软件包管理、系统启动与服务管理。
+
+**中级阶段 · 网络与安全**：TCP/IP 协议栈、网络配置与排障、防火墙与 iptables、SELinux、SSH 安全设置、网络监控与流量分析、系统安全加固与审计。
+
+**高级阶段 · 服务器与云服务**：Apache/Nginx 配置优化、MySQL/PostgreSQL 管理、DNS 与邮件服务器、云计算平台（阿里云/AWS）、KVM/Xen 虚拟化、Docker/Kubernetes 容器技术。
+
+**专家阶段 · 自动化运维与 DevOps**：Ansible/Puppet/Chef、CI/CD 流程、Zabbix/Prometheus 监控告警、ELK 日志系统、微服务架构、云原生应用、DevOps 实践。
+
+## 资料构成
+
+仓库按五套课程体系分目录存放，含大量配图笔记：
+
+- `1、黑马程序员-Linux云计算+运维开发`
+- `2、尚硅谷-Linux云计算`
+- `3、兄弟连-Linux云计算`
+- `4、老男孩-云计算`
+- `5、马哥全新Linux云计算就业+架构套餐班`
+- `linux笔记.md`：汇总笔记入口
+
+## 关键数字
+
+以下数字来自仓库目录结构，可核对：
+
+- **4** 个学习阶段（初级 / 中级 / 高级 / 专家）
+- **4** 大知识体系（Linux 基础 / 网络与安全 / 服务器与云服务 / 自动化运维与 DevOps）
+- **5** 套课程体系归档
+- 配图笔记数以千计，按课程分目录存放
+
+## 怎么用
+
+1. 从 `linux笔记.md` 或各课程目录的入口文档开始。
+2. 按自己的基础选阶段：零基础从「初级·Linux 基础」起，有经验者直接查「高级/专家」对应主题。
+3. 图片配套笔记在各课程目录的 `media/` 子目录下，与同名文档对照阅读。
+
+> 说明：这是资料查阅型仓库，没有统一构建或启动命令，按需打开对应笔记即可。
+
+## 边界与限制
+
+- 这是**学习资料归档**，不是可运行的软件项目，**没有在线演示站，也没有系统 UI 截图**——不把课程配图当作软件界面截图。
+- 内容来自公开课程体系的整理归档，用于学习与查阅；具体命令与参数以你实际环境和官方手册为准。
+- 资料版本较杂（多套课程并列），不同目录间的命令与版本可能不一致，注意甄别。
+- 未对资料逐条做时效性校验，生产环境操作请先在测试机验证。
+
+## 界面截图
+
+本仓库为文档资料库，无软件系统界面，未收录 UI 截图。
+
+## 开源协议
+
+基于 [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0) 开源，详见根目录 [LICENSE](LICENSE)。
 
 ## 联系
 
 - 邮箱：[itxinfei@gmail.com](mailto:itxinfei@gmail.com)
 - QQ：747011882 · QQ 群：[661543188](https://qm.qq.com/cgi-bin/qm/qr?k=gNgch-wCkfUu-QbI7DZSudrax2BN7vY0)
-- 微信公众号：心飞为你飞
 - Gitee：[gitee.com/itxinfei/itxinfei-linux-ops](https://gitee.com/itxinfei/itxinfei-linux-ops)
