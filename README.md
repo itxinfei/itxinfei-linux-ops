@@ -1,14 +1,50 @@
-# 心飞运维 · Linux 云计算与运维资料库
+<p align="center"><img src="docs/brand/banner.png" alt="心飞运维 · ITXINFEI LINUX OPS" width="100%"/></p>
 
-> 官网：<https://itxinfei-linux-ops.pages.dev/> ｜ 演示：<https://itxinfei-linux-ops.pages.dev/demo/>（访问码 itxinfei） ｜ 仓库：<https://gitee.com/itxinfei/itxinfei-linux-ops> · <https://github.com/itxinfei/itxinfei-linux-ops>
+<h1 align="center">心飞运维</h1>
 
-<a href="https://gitee.com/itxinfei/itxinfei-linux-ops/stargazers"><img src="https://gitee.com/itxinfei/itxinfei-linux-ops/badge/star.svg?theme=gvp" alt="star"></a>
-<a href="https://gitee.com/itxinfei/itxinfei-linux-ops/members"><img src="https://gitee.com/itxinfei/itxinfei-linux-ops/badge/fork.svg?theme=gvp" alt="fork"></a>
-![License](https://img.shields.io/badge/License-Apache--2.0-2563eb?style=flat-square)
+<p align="center">
+  <b>按「初级 → 中级 → 高级 → 专家」四阶段整理的 Linux 云计算与运维学习资料库：Linux 基础、网络与安全、服务器与云服务、自动化运维与 DevOps 四大体系，五套课程体系归档</b><br/>
+  资料查阅型仓库 · 无构建程序 · 136 篇 Markdown 文档 · 静态演示站
+</p>
+
+<p align="center">
+  <b>GitHub Pages</b>　
+  <a href="https://itxinfei.github.io/itxinfei-linux-ops/"><b>🌐 官网</b></a> ·
+  <a href="https://itxinfei.github.io/itxinfei-linux-ops/demo/admin/"><b>🖥 运营后台演示</b></a> ·
+  <a href="https://itxinfei.github.io/itxinfei-linux-ops/demo/mobile/"><b>📱 移动端演示</b></a> ·
+  <a href="https://itxinfei.github.io/itxinfei-linux-ops/demo/path/"><b>🧭 学习路径演示</b></a>
+</p>
+
+<p align="center">
+  <b>Cloudflare</b>　
+  <a href="https://itxinfei-linux-ops.pages.dev/"><b>🌐 官网</b></a> ·
+  <a href="https://itxinfei-linux-ops.pages.dev/demo/admin/"><b>🖥 运营后台演示</b></a> ·
+  <a href="https://itxinfei-linux-ops.pages.dev/demo/mobile/"><b>📱 移动端演示</b></a> ·
+  <a href="https://itxinfei-linux-ops.pages.dev/demo/path/"><b>🧭 学习路径演示</b></a>
+</p>
+
+<p align="center">
+  <a href="https://gitee.com/itxinfei/itxinfei-linux-ops" target="_blank">Gitee</a> ·
+  <a href="https://github.com/itxinfei/itxinfei-linux-ops" target="_blank">GitHub</a> ·
+  <a href="https://gitee.com/itxinfei/itxinfei-linux-ops/releases">版本发布</a>
+</p>
+
+<p align="center">
+  <a href="https://gitee.com/itxinfei/itxinfei-linux-ops/stargazers"><img src="https://gitee.com/itxinfei/itxinfei-linux-ops/badge/star.svg?theme=gvp" alt="star"></a>
+  <a href="https://gitee.com/itxinfei/itxinfei-linux-ops/members"><img src="https://gitee.com/itxinfei/itxinfei-linux-ops/badge/fork.svg?theme=gvp" alt="fork"></a>
+</p>
+
+<p align="center">
+  <img src="docs/badges/license.svg" alt="License Apache-2.0"/>
+</p>
+
+<p align="center"><b>简体中文</b> · <a href="README.en.md">English</a></p>
+
+<p align="center"><sub>演示站为静态 mock 数据，不对接真实后端；入口访问码 <code>itxinfei</code>（Cloudflare 与 GitHub Pages 一致），演示账号 <code>admin / demo123456</code> 已预填，各端登录页直接点「登录」即可。本仓库是学习资料归档，没有需要构建或启动的业务程序。GitHub Pages 为备用镜像。</sub></p>
+
+---
 
 > **一句话定位**：心飞运维是按「初级 → 中级 → 高级 → 专家」四阶段整理的 Linux 云计算与运维学习资料库，覆盖 Linux 基础、网络与安全、服务器与云服务、自动化运维与 DevOps 四大体系，供运维入门与进阶查阅。
-
-仓库：<https://gitee.com/itxinfei/itxinfei-linux-ops>
 
 > **克隆提示**：本仓含两套教学视频与配套图文资料（黑马 Linux 云计算+运维开发 368 MB、尚硅谷 Linux 云计算 88 MB），完整克隆约 450 MB、历史提交打包后 453 MB。只需要文档和笔记时用浅克隆：`git clone --depth=1 https://gitee.com/itxinfei/itxinfei-linux-ops.git`。
 
