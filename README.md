@@ -144,3 +144,10 @@
 - 邮箱：[itxinfei@gmail.com](mailto:itxinfei@gmail.com)
 - QQ：747011882 · QQ 群：[661543188](https://qm.qq.com/cgi-bin/qm/qr?k=gNgch-wCkfUu-QbI7DZSudrax2BN7vY0)
 - Gitee：[gitee.com/itxinfei/itxinfei-linux-ops](https://gitee.com/itxinfei/itxinfei-linux-ops)
+
+## 商业交付说明
+
+本仓以 Apache-2.0 协议开源，可自由修改与商用。本仓不属于可上线业务系统，交付形态与定价方式见说明：
+
+- [在线查看说明](docs/paid/商业交付说明-linux-ops.md)　|　[下载 Word 版](docs/paid/商业交付说明-linux-ops.docx)
+- 咨询：itxinfei@gmail.com
